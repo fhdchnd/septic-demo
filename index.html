@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Never Miss Another Call: a Vendflair Receptionist</title>
+<meta name="description" content="Talk to a live AI receptionist built for septic service companies. Hear it answer a real missed call, right in your browser.">
+<link rel="icon" href="assets/favicon-32.png">
+<style>
+  :root{
+    --bg:#151013; --surface:#1a1516; --surface-2:#221c1e; --ink:#f2f2f2; --ink-muted:#b8b2b3; --ink-faint:#8a8385;
+    --red:#ef1131; --violet:#7966e2; --green:#51c18f; --border:rgba(242,242,242,.09);
+    --radius:40px; --radius-sm:16px;
+    --sans:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(21,16,19,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+  .brand img{width:28px;height:28px}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:600;
+       padding:12px 24px;border-radius:999px;border:none;cursor:pointer;font-size:.95rem;font-family:var(--sans)}
+  .cta:hover{background:#d60e2a}
+  .cta-ghost{background:transparent;border:1px solid var(--border);color:var(--ink)}
+
+  header{padding:96px 0 72px;text-align:center;position:relative;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.28;pointer-events:none}
+  .blob-1{width:480px;height:480px;background:var(--red);top:-160px;left:-120px}
+  .blob-2{width:420px;height:420px;background:var(--violet);top:-80px;right:-140px}
+  header h1{font-size:clamp(2rem,4vw + 1rem,3.4rem);font-weight:600;letter-spacing:-.02em;margin:0 0 20px;
+             text-wrap:balance;position:relative}
+  header p{color:var(--ink-muted);max-width:560px;margin:0 auto 32px;font-size:1.08rem;position:relative}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+
+  section{padding:64px 0}
+  h2{font-size:clamp(1.5rem,2.5vw + 1rem,2.1rem);font-weight:600;letter-spacing:-.01em;text-align:center;margin:0 0 12px}
+  .dek{color:var(--ink-muted);text-align:center;max-width:520px;margin:0 auto 44px;font-size:1rem}
+
+  .demo-band{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);
+             padding:56px 40px;text-align:center;position:relative}
+  #demo-status{color:var(--ink-faint);margin-top:16px;font-size:.9rem;min-height:1.4em}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:28px 24px}
+  .step .num{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;
+             display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:.95rem}
+  .step h3{font-size:1.05rem;font-weight:600;margin:0 0 8px}
+  .step p{color:var(--ink-muted);font-size:.9rem;margin:0}
+
+  .faq{max-width:680px;margin:0 auto}
+  .faq-item{border-bottom:1px solid var(--border)}
+  .faq-item summary{padding:20px 4px;cursor:pointer;font-weight:600;list-style:none;display:flex;
+                     justify-content:space-between;align-items:center;font-size:1rem}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:var(--red);font-size:1.3rem;font-weight:400}
+  .faq-item[open] summary::after{content:"\2212"}
+  .faq-item p{color:var(--ink-muted);margin:0 0 20px;padding:0 4px;font-size:.94rem}
+
+  .cta-band{background:linear-gradient(120deg,var(--red),var(--violet));border-radius:var(--radius);
+            padding:56px 40px;text-align:center;color:#fff}
+  .cta-band h2{color:#fff}
+  .cta-band p{color:rgba(255,255,255,.85);max-width:480px;margin:0 auto 28px}
+  .cta-band .cta{background:#fff;color:var(--ink)}
+  .cta-band .cta:hover{background:#f2f2f2}
+
+  footer{border-top:1px solid var(--border);padding:40px 0;text-align:center}
+  footer .brand{justify-content:center;margin-bottom:8px}
+  footer p{color:var(--ink-faint);font-size:.85rem;margin:4px 0}
+
+  @media (max-width:720px){ .steps{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo-mark.png" alt="Vendflair"> vendflair</a>
+    <button class="cta" onclick="startDemo()">Hear it live</button>
+  </div>
+</nav>
+
+<header>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="wrap">
+    <h1>Every missed call is a job that just went to someone else.</h1>
+    <p>A receptionist that answers every time you can't, day or night, on the truck or under a tank. Books the caller, texts you the details, never misses a shift.</p>
+    <div class="hero-ctas">
+      <button class="cta" onclick="startDemo()">🎧 Hear it answer a call</button>
+      <a class="cta cta-ghost" href="#faq">How it works</a>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Try it yourself</h2>
+    <div class="dek">Role-play a real caller, tank hasn't been pumped in years, water backing up in the yard, whatever fits. Runs right in your browser, about two minutes.</div>
+    <div class="demo-band">
+      <button class="cta" onclick="startDemo()">🎧 Start the live call</button>
+      <div id="demo-status"></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="dek">Three steps, live in under a week.</div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Forward your missed calls</h3><p>One setting change with your phone provider. Your normal line stays exactly as it is.</p></div>
+      <div class="step"><div class="num">2</div><h3>The receptionist takes it from there</h3><p>Name, callback number, what's going on, and whether it's urgent, every time, no bad days.</p></div>
+      <div class="step"><div class="num">3</div><h3>You get pinged instantly</h3><p>A text and a recording the moment the call ends. Call back fast, win the job.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>Will it sound robotic to my customers?</summary>
+        <p>Hear it yourself above before deciding. It's built to sound like a calm, capable front-desk person, not a phone tree, and it never quotes a price or diagnoses a system, that stays with your team.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What happens if it's a real emergency?</summary>
+        <p>It's trained to recognize urgency, an active backup or overflow, and flags it for an immediate callback rather than treating every call the same.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need new phones or hardware?</summary>
+        <p>No. It answers calls you forward to it, on your existing number. Nothing changes on your end during normal hours.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What does it do with the information it collects?</summary>
+        <p>Every call ends with a text and a recording sent straight to you, name, callback number, and what they need. Nothing sits in a system you don't see.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I turn it off if it's not for me?</summary>
+        <p>Yes, any time. It only ever answers calls you're actively forwarding to it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Hear your next missed call get answered instead.</h2>
+      <p>No pitch needed, just click and talk to it.</p>
+      <button class="cta" onclick="startDemo()">🎧 Start the live call</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo-mark.png" alt="Vendflair"> vendflair</a>
+    <p>creating out loud</p>
+    <p><a href="mailto:fhdchnd@gmail.com">fhdchnd@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  const VAPI_PUBLIC_KEY = "539fc238-c830-43e9-888b-8af22dc37751";
+  const VAPI_ASSISTANT_ID = "48b540c3-2967-4988-afd4-05d4c7561de8";
+  let vapi = null;
+  async function startDemo(){
+    const s = document.getElementById('demo-status');
+    document.getElementById('demo').scrollIntoView({behavior:'smooth', block:'center'});
+    if (!vapi) {
+      s.textContent = "Connecting…";
+      const m = await import("https://esm.sh/@vapi-ai/web");
+      vapi = new m.default(VAPI_PUBLIC_KEY);
+      vapi.on("call-start", ()=> s.textContent = "🔴 Live, speak now. Say hello!");
+      vapi.on("call-end",   ()=> s.textContent = "Call ended. That summary just hit your phone.");
+      vapi.on("error", (e)=> s.textContent = "Mic blocked or connection issue, try again or email us.");
+    } else {
+      s.textContent = "Connecting…";
+    }
+    vapi.start(VAPI_ASSISTANT_ID);
+  }
+</script>
+</body>
+</html>
