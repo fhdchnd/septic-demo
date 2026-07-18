@@ -174,15 +174,24 @@
   async function startDemo(){
     const s = document.getElementById('demo-status');
     document.getElementById('demo').scrollIntoView({behavior:'smooth', block:'center'});
+    s.textContent = "Connecting…";
+
+    try {
+      const gate = await fetch("https://vendflair.com/api/demo-allow").then(r => r.json());
+      if (!gate.allowed) {
+        s.textContent = "Demo's hit its limit for today, email us at fahad@vendflair.com and we'll get you on a live call instead.";
+        return;
+      }
+    } catch (e) {
+      // Gate unreachable: fail open so a real prospect isn't blocked by our infra hiccup.
+    }
+
     if (!vapi) {
-      s.textContent = "Connecting…";
       const m = await import("https://esm.sh/@vapi-ai/web");
       vapi = new m.default(VAPI_PUBLIC_KEY);
       vapi.on("call-start", ()=> s.textContent = "🔴 Live, speak now. Say hello!");
       vapi.on("call-end",   ()=> s.textContent = "Call ended. That summary just hit your phone.");
       vapi.on("error", (e)=> s.textContent = "Mic blocked or connection issue, try again or email us.");
-    } else {
-      s.textContent = "Connecting…";
     }
     vapi.start(VAPI_ASSISTANT_ID);
   }

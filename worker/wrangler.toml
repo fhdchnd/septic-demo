@@ -1,0 +1,11 @@
+name = "septic-demo-gate"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+kv_namespaces = [
+  { binding = "DEMO_GATE", id = "d62baae9bb69464d82a19b64ee3bc21a" }
+]
+
+routes = [
+  { pattern = "vendflair.com/api/demo-allow", zone_name = "vendflair.com" }
+]
